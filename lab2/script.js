@@ -24,7 +24,7 @@ function renderUser(user) {
   const card = document.createElement('article');
   card.className = 'user-card';
 
-  const name = document.createElement('h3');
+  const name = document.createElement('h2');
   name.textContent = user.name;
 
   const email = document.createElement('p');
