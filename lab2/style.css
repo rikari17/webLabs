@@ -69,9 +69,10 @@ button:disabled {
   margin: 10px 0;
 }
 
-/* Сетка для карточек пользователей */
+/* Разметка дла карточек пользователей */
 #userList {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: 12px;
 }
 
@@ -84,7 +85,7 @@ button:disabled {
 }
 
 /* Заголовок карточки */
-.user-card h3 {
+.user-card h2 {
   margin: 0 0 6px;
   color: #333;
   font-size: 17px;
