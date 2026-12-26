@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 import axios from 'axios'
 
-const API_URL = 'https://jsonplaceholder.typicode.com/users'
+const API_URL = import.meta.env.VITE_API_URL
 const REQUEST_TIMEOUT_MS = 10000
 
 const users = ref([])
@@ -14,6 +14,8 @@ async function loadUsers() {
   error.value = null
 
   try {
+    if (!API_URL) throw new Error('Не задана переменная окружения VITE_API_URL')
+
     const { data } = await axios.get(API_URL, { timeout: REQUEST_TIMEOUT_MS })
     if (!Array.isArray(data)) throw new Error('Некорректный формат данных')
     users.value = data
@@ -41,14 +43,18 @@ async function loadUsers() {
     </div>
 
     <p v-if="isLoading" class="loader">Загрузка...</p>
-    <p v-if="error" class="error">{{ error }}</p>
+    <p v-if="error" class="error" role="alert">{{ error }}</p>
 
-    <section class="user-list" aria-label="Список пользователей">
-      <article v-for="user in users" :key="user.id" class="user-card">
-        <h2>{{ user.name }}</h2>
-        <p>Email: {{ user.email }}</p>
-        <p>Город: {{ user.address?.city ?? '—' }}</p>
-      </article>
+    <section aria-label="Список пользователей">
+      <ul class="user-list">
+        <li v-for="user in users" :key="user.id">
+          <article class="user-card">
+            <h2>{{ user.name }}</h2>
+            <p>Email: {{ user.email }}</p>
+            <p>Город: {{ user.address?.city ?? '—' }}</p>
+          </article>
+        </li>
+      </ul>
     </section>
   </main>
 </template>
