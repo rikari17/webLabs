@@ -1,8 +1,8 @@
 import { useState } from 'react'
-import './App.css'
 import axios from 'axios'
+import './App.css'
 
-const API_URL = 'https://jsonplaceholder.typicode.com/users'
+const API_URL = import.meta.env.VITE_API_URL
 const REQUEST_TIMEOUT_MS = 10000
 
 function App() {
@@ -15,6 +15,8 @@ function App() {
     setError(null)
 
     try {
+      if (!API_URL) throw new Error('Не задана переменная окружения VITE_API_URL')
+
       // axios сам парсит JSON и сам бросает ошибку при статусе 4xx/5xx
       const { data } = await axios.get(API_URL, { timeout: REQUEST_TIMEOUT_MS })
       if (!Array.isArray(data)) throw new Error('Некорректный формат данных')
@@ -43,17 +45,17 @@ function App() {
       </div>
 
       {isLoading && <p className="loader">Загрузка...</p>}
-      {error && <p className="error">{error}</p>}
+      {error && <p className="error" role="alert">{error}</p>}
 
-      <section className="user-list">
+      <ul className="user-list">
         {users.map(user => (
-          <article key={user.id} className="user-card">
+          <li key={user.id} className="user-card">
             <h2>{user.name}</h2>
             <p>Email: {user.email}</p>
             <p>Город: {user.address?.city ?? '—'}</p>
-          </article>
+          </li>
         ))}
-      </section>
+      </ul>
     </main>
   )
 }
